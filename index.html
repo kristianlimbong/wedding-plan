@@ -534,8 +534,8 @@
             </div>
           </div>
 
-          <!-- Kategori Pills Area -->
-          <div id="categoryFilterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Kategori Pills Area (wrap agar semua menu kategori terlihat & bisa diklik) -->
+          <div id="categoryFilterPills" class="flex flex-wrap items-center gap-2 pb-1">
             <!-- Diisi dinamis oleh JS -->
           </div>
 
@@ -947,8 +947,8 @@
     </div>
   </div>
 
-  <!-- MODAL 2: TAMBAH / EDIT ITEM ANGGARAN -->
-  <div id="itemModal" onclick="handleBackdropClose(event, 'itemModal')" class="hidden fixed inset-0 z-[100] bg-slate-900/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <!-- MODAL 2: TAMBAH / EDIT ITEM ANGGARAN (tetap terbuka sampai klik Batal / Simpan Item / X) -->
+  <div id="itemModal" class="hidden fixed inset-0 z-[100] bg-slate-900/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-rose-100 max-h-[92vh] flex flex-col overflow-hidden tab-fade" onclick="event.stopPropagation()">
       <div class="px-5 py-4 bg-gradient-to-r from-rose-500 via-fuchsia-600 to-amber-500 text-white flex items-center justify-between">
         <h3 id="itemModalTitle" class="font-serif text-lg font-bold">Tambah Item Anggaran</h3>
@@ -2965,6 +2965,7 @@
     };
 
     window.handleBackdropClose = function(e, id) {
+      if (id === 'itemModal') return;
       if (e.target && e.target.id === id) closeModal(id);
     };
 
@@ -3038,7 +3039,7 @@
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        ['coupleModal', 'itemModal', 'quickPayModal', 'checklistModal', 'confirmModal', 'categoryManagerModal'].forEach(closeModal);
+        ['coupleModal', 'quickPayModal', 'checklistModal', 'confirmModal', 'categoryManagerModal'].forEach(closeModal);
       }
     });
 
