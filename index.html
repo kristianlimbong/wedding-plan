@@ -555,7 +555,69 @@
                   <th class="py-3.5 px-3 text-right">Sisa</th>
                   <th class="py-3.5 px-3 text-center">Status</th>
                   <th class="py-3.5 px-3">Jatuh Tempo</th>
+                  <th class="py-3.5 px-3 text-center whitespace-nowrap">Pihak / PIC</th>
                   <th class="py-3.5 px-4 text-right">Aksi</th>
+                </tr>
+                <tr class="bg-white/95 border-b border-rose-100 text-[11px]">
+                  <th class="p-2 px-3">
+                    <input type="text" id="thFilterItem" oninput="renderBudgetList()" placeholder="Filter item / vendor..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-medium text-slate-700 focus:outline-none focus:border-rose-400" />
+                  </th>
+                  <th class="p-2">
+                    <select id="thFilterCategory" onchange="setCategoryFilter(this.value)" class="w-full px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-semibold text-slate-700 focus:outline-none focus:border-rose-400">
+                      <option value="ALL">Semua</option>
+                    </select>
+                  </th>
+                  <th class="p-2">
+                    <select id="thFilterEstimate" onchange="renderBudgetList()" class="w-full px-1.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-semibold text-slate-700 focus:outline-none focus:border-rose-400">
+                      <option value="ALL">Semua</option>
+                      <option value="ZERO">= Rp 0</option>
+                      <option value="POS">&gt; Rp 0</option>
+                      <option value="GTE_5M">&ge; 5 Jt</option>
+                      <option value="GTE_10M">&ge; 10 Jt</option>
+                    </select>
+                  </th>
+                  <th class="p-2">
+                    <select id="thFilterPaid" onchange="renderBudgetList()" class="w-full px-1.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-semibold text-slate-700 focus:outline-none focus:border-rose-400">
+                      <option value="ALL">Semua</option>
+                      <option value="ZERO">= Rp 0</option>
+                      <option value="POS">&gt; Rp 0</option>
+                      <option value="GTE_5M">&ge; 5 Jt</option>
+                      <option value="GTE_10M">&ge; 10 Jt</option>
+                    </select>
+                  </th>
+                  <th class="p-2">
+                    <select id="thFilterRem" onchange="renderBudgetList()" class="w-full px-1.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-semibold text-slate-700 focus:outline-none focus:border-rose-400">
+                      <option value="ALL">Semua</option>
+                      <option value="ZERO">= Rp 0</option>
+                      <option value="POS">&gt; Rp 0</option>
+                      <option value="GTE_5M">&ge; 5 Jt</option>
+                      <option value="GTE_10M">&ge; 10 Jt</option>
+                    </select>
+                  </th>
+                  <th class="p-2">
+                    <select id="thFilterStatus" onchange="setStatusFilter(this.value)" class="w-full px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-semibold text-slate-700 focus:outline-none focus:border-rose-400">
+                      <option value="ALL">Semua</option>
+                      <option value="Lunas">Lunas</option>
+                      <option value="DP">DP</option>
+                      <option value="Belum Dibayar">Belum Dibayar</option>
+                    </select>
+                  </th>
+                  <th class="p-2">
+                    <input type="text" id="thFilterDueDate" oninput="renderBudgetList()" placeholder="Thn / Bln..." class="w-full px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-medium text-slate-700 focus:outline-none focus:border-rose-400" />
+                  </th>
+                  <th class="p-2">
+                    <select id="thFilterPic" onchange="renderBudgetList()" class="w-full px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-semibold text-slate-700 focus:outline-none focus:border-rose-400">
+                      <option value="ALL">Semua</option>
+                      <option value="CPP">CPP</option>
+                      <option value="CPW">CPW</option>
+                      <option value="UNSET">Belum Diatur</option>
+                    </select>
+                  </th>
+                  <th class="p-2 px-3 text-right">
+                    <button type="button" onclick="resetBudgetTableFilters()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-[10px] font-extrabold transition whitespace-nowrap" title="Reset Semua Filter">
+                      Reset
+                    </button>
+                  </th>
                 </tr>
               </thead>
               <tbody id="budgetDesktopTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
@@ -1029,7 +1091,7 @@
             <input type="number" id="formItemPaid" min="0" step="1000" value="0" oninput="syncFormPaidStatus()" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-emerald-700 focus:outline-none focus:border-rose-500" />
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Status Pembayaran</label>
             <select id="formItemStatus" onchange="handleFormStatusChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-rose-500">
@@ -1041,6 +1103,14 @@
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Jatuh Tempo</label>
             <input type="date" id="formItemDueDate" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-rose-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Pihak / PIC</label>
+            <select id="formItemPic" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-rose-500">
+              <option value="">- Pilih -</option>
+              <option value="CPP">CPP (Calon Pengantin Pria)</option>
+              <option value="CPW">CPW (Calon Pengantin Wanita)</option>
+            </select>
           </div>
         </div>
         <div>
@@ -1363,35 +1433,35 @@
         },
         categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
         items: [
-          { id: 'w-1', name: 'Cincin Tunangan Emas Putih & Berlian', category: 'Lamaran & Seserahan', vendor: 'Sovia Jewelry', estimate: 4500000, paid: 4500000, status: 'Lunas', dueDate: '2026-08-10', notes: 'Sudah diserahkan saat prosesi lamaran' },
-          { id: 'w-2', name: 'Paket Seserahan & Box Akrilik Hias (12 Box)', category: 'Lamaran & Seserahan', vendor: 'Mahar & Seserahan Cantik', estimate: 4200000, paid: 4200000, status: 'Lunas', dueDate: '2026-08-14', notes: 'Perlengkapan ibadah, kosmetik, tas & sepatu' },
-          { id: 'w-3', name: 'Katering & Backdrop Acara Lamaran Keluarga', category: 'Lamaran & Seserahan', vendor: 'Dapur Sekar & Bloom Backdrop', estimate: 3800000, paid: 3800000, status: 'Lunas', dueDate: '2026-08-15', notes: 'Untuk 65 tamu keluarga inti' },
-          { id: 'w-4', name: 'Biaya Pencatatan Nikah KUA / Penghulu', category: 'Administrasi & KUA/Catatan Sipil', vendor: 'KUA Kecamatan Setempat', estimate: 600000, paid: 600000, status: 'Lunas', dueDate: '2027-03-15', notes: 'Akad nikah di gedung pada hari Minggu' },
-          { id: 'w-5', name: 'Tes Kesehatan Pra-Nikah (MCU Lengkap)', category: 'Administrasi & KUA/Catatan Sipil', vendor: 'Laboratorium Prodia', estimate: 1850000, paid: 1850000, status: 'Lunas', dueDate: '2026-11-10', notes: 'Cek darah lengkap, TORCH & imunisasi TT' },
-          { id: 'w-6', name: 'Pengurusan Berkas N1-N4 & Legalisir Dokumen', category: 'Administrasi & KUA/Catatan Sipil', vendor: 'Kelurahan & Disdukcapil', estimate: 450000, paid: 0, status: 'Belum Dibayar', dueDate: '2027-02-20', notes: 'Biaya materai, pas foto background biru & transport' },
-          { id: 'w-7', name: 'Sewa Gedung Grand Ballroom Akad & Resepsi', category: 'Venue & Dekorasi', vendor: 'Graha Sasana Kriya', estimate: 16500000, paid: 8000000, status: 'DP', dueDate: '2027-04-15', notes: 'DP 50% masuk, pelunasan maksimal H-30' },
-          { id: 'w-8', name: 'Dekorasi Pelaminan, Lorong Bunga & Gate Masuk', category: 'Venue & Dekorasi', vendor: 'Amour Pastel Decoration', estimate: 14000000, paid: 5500000, status: 'DP', dueDate: '2027-04-20', notes: 'Tema romantic garden pastel & lampu chandelier' },
-          { id: 'w-9', name: 'Dekorasi Area Akad Nikah & Photo Gallery', category: 'Venue & Dekorasi', vendor: 'Amour Pastel Decoration', estimate: 3500000, paid: 1500000, status: 'DP', dueDate: '2027-04-20', notes: 'Meja akad Tiffany chair & standing flower' },
-          { id: 'w-10', name: 'Katering Buffet Utama (500 Porsi)', category: 'Catering & Kue Pengantin', vendor: 'Rasa Nusantara Catering', estimate: 27500000, paid: 12000000, status: 'DP', dueDate: '2027-04-25', notes: '6 menu utama, salad bar, buah & es krim' },
-          { id: 'w-11', name: 'Gubukan / Food Stall Spesial (5 Pondok)', category: 'Catering & Kue Pengantin', vendor: 'Rasa Nusantara Catering', estimate: 8500000, paid: 3000000, status: 'DP', dueDate: '2027-05-01', notes: 'Kambing guling, zuppa soup, dimsum, sate & es doger' },
-          { id: 'w-12', name: 'Wedding Cake 3 Tingkat & Coffee Break Akad', category: 'Catering & Kue Pengantin', vendor: 'La Patisserie & Rasa Nusantara', estimate: 3200000, paid: 2200000, status: 'DP', dueDate: '2027-05-05', notes: 'Kue pengantin custom pastel + 80 box panitia' },
-          { id: 'w-13', name: 'Sewa & Fitting Kebaya Akad + Busana Resepsi', category: 'Busana & Rias', vendor: 'Nirmala Couture & Beskap', estimate: 7500000, paid: 3500000, status: 'DP', dueDate: '2027-03-28', notes: '2 pasang busana pengantin + beskap bapak' },
-          { id: 'w-14', name: 'Jasa MUA Pengantin, Retouch & Rias Orang Tua', category: 'Busana & Rias', vendor: 'Ayu Lestari Makeup Artist', estimate: 5500000, paid: 2500000, status: 'DP', dueDate: '2027-04-10', notes: 'Termasuk softlens, melati segar & rias 2 ibu' },
-          { id: 'w-15', name: 'Kain Seragam Bridesmaid & Groomsmen (14 Orang)', category: 'Busana & Rias', vendor: 'Sentra Tekstil Silk', estimate: 2400000, paid: 0, status: 'Belum Dibayar', dueDate: '2027-01-15', notes: 'Bahan satin silk rose & sage untuk sahabat' },
-          { id: 'w-16', name: 'Paket Foto & Video Liputan Full Day (Akad & Resepsi)', category: 'Dokumentasi Foto & Video', vendor: 'Kisah Abadi Visual', estimate: 7000000, paid: 3000000, status: 'DP', dueDate: '2027-04-18', notes: '2 fotografer, 2 videografer, album kolase & teaser' },
-          { id: 'w-17', name: 'Sesi Foto Pre-Wedding Outdoor & 2 Cetak Kanvas', category: 'Dokumentasi Foto & Video', vendor: 'Kisah Abadi Visual', estimate: 3000000, paid: 3000000, status: 'Lunas', dueDate: '2026-10-28', notes: 'Lokasi Bromo & Studio, cetak 60x90cm berbingkai' },
-          { id: 'w-18', name: 'Photobooth Tamu Unlimited Print (3 Jam)', category: 'Dokumentasi Foto & Video', vendor: 'Jepret Ceria Photobooth', estimate: 2200000, paid: 0, status: 'Belum Dibayar', dueDate: '2027-04-05', notes: 'Free properti foto lucu & softcopy QR code' },
-          { id: 'w-19', name: 'Undangan Cetak Hardcover (300 Pcs) & Website RSVP', category: 'Undangan & Souvenir', vendor: 'Kertas Manis Invitation', estimate: 2600000, paid: 1300000, status: 'DP', dueDate: '2027-03-12', notes: 'Foil emas + undangan digital interaktif' },
-          { id: 'w-20', name: 'Souvenir Tamu (350 Pcs) & Souvenir VIP (30 Pcs)', category: 'Undangan & Souvenir', vendor: 'Kriya Lokal Souvenir', estimate: 3800000, paid: 0, status: 'Belum Dibayar', dueDate: '2027-02-28', notes: 'Pouch kulit custom inisial & reed diffuser VIP' },
-          { id: 'w-21', name: 'Buku Tamu Custom, Kotak Angpao & Perlengkapan Akad', category: 'Undangan & Souvenir', vendor: 'Crafty Wedding Store', estimate: 750000, paid: 750000, status: 'Lunas', dueDate: '2026-11-10', notes: 'Sudah dibeli' },
-          { id: 'w-22', name: 'Jasa Master of Ceremony (MC) Akad & Resepsi', category: 'Hiburan, MC & Sound System', vendor: 'Rian & Sarah Professional MC', estimate: 2500000, paid: 1000000, status: 'DP', dueDate: '2027-04-10', notes: 'MC bilingual & berpengalaman memandu adat' },
-          { id: 'w-23', name: 'Live Acoustic Band & Sound System (500 Watt)', category: 'Hiburan, MC & Sound System', vendor: 'Harmoni Wedding Music', estimate: 4500000, paid: 2000000, status: 'DP', dueDate: '2027-04-12', notes: '2 vokalis, keyboard, gitar akustik & sound set' },
-          { id: 'w-24', name: 'Peralatan Genset Cadangan 40 KVA', category: 'Hiburan, MC & Sound System', vendor: 'PowerMax Genset Rent', estimate: 1500000, paid: 0, status: 'Belum Dibayar', dueDate: '2027-05-10', notes: 'Antisipasi pemadaman listrik dari PLN' },
-          { id: 'w-25', name: 'Sewa Mobil Pengantin Mewah (Alphard / Mercedes)', category: 'Transportasi & Akomodasi', vendor: 'Royal Wedding Car Rental', estimate: 2800000, paid: 1400000, status: 'DP', dueDate: '2027-04-01', notes: 'Termasuk sopir profesional & dekorasi pita mobil' },
-          { id: 'w-26', name: 'Kamar Hotel Suite Honeymoon & Keluarga (2 Malam)', category: 'Transportasi & Akomodasi', vendor: 'Hotel Grand Sahid Jaya', estimate: 3600000, paid: 3600000, status: 'Lunas', dueDate: '2027-02-14', notes: '1 kamar suite pengantin + 2 kamar deluxe keluarga' },
-          { id: 'w-27', name: 'Bus / Transportasi Keluarga Besar (2 Unit)', category: 'Transportasi & Akomodasi', vendor: 'TransWisata Rent', estimate: 2400000, paid: 0, status: 'Belum Dibayar', dueDate: '2027-04-20', notes: 'Antar jemput keluarga dari bandara / stasiun' },
-          { id: 'w-28', name: 'Cincin Nikah Platinum & Emas Kuning (Sepasang)', category: 'Cincin Nikah, Mahar & Bulan Madu', vendor: 'The Palace Jeweler', estimate: 8500000, paid: 4000000, status: 'DP', dueDate: '2027-03-01', notes: 'Gratis grafir nama & kotak cincin beludru' },
-          { id: 'w-29', name: 'Paket Bulan Madu (Honeymoon) 4 Hari 3 Malam ke Bali', category: 'Cincin Nikah, Mahar & Bulan Madu', vendor: 'Wonderful Tour & Travel', estimate: 8500000, paid: 3000000, status: 'DP', dueDate: '2027-03-20', notes: 'Tiket pesawat PP + resort bintang 4 private pool' }
+          { id: 'w-1', name: 'Cincin Tunangan Emas Putih & Berlian', category: 'Lamaran & Seserahan', vendor: 'Sovia Jewelry', estimate: 4500000, paid: 4500000, status: 'Lunas', dueDate: '2026-08-10', pic: 'CPP', notes: 'Sudah diserahkan saat prosesi lamaran' },
+          { id: 'w-2', name: 'Paket Seserahan & Box Akrilik Hias (12 Box)', category: 'Lamaran & Seserahan', vendor: 'Mahar & Seserahan Cantik', estimate: 4200000, paid: 4200000, status: 'Lunas', dueDate: '2026-08-14', pic: 'CPP', notes: 'Perlengkapan ibadah, kosmetik, tas & sepatu' },
+          { id: 'w-3', name: 'Katering & Backdrop Acara Lamaran Keluarga', category: 'Lamaran & Seserahan', vendor: 'Dapur Sekar & Bloom Backdrop', estimate: 3800000, paid: 3800000, status: 'Lunas', dueDate: '2026-08-15', pic: 'CPW', notes: 'Untuk 65 tamu keluarga inti' },
+          { id: 'w-4', name: 'Biaya Pencatatan Nikah KUA / Penghulu', category: 'Administrasi & KUA/Catatan Sipil', vendor: 'KUA Kecamatan Setempat', estimate: 600000, paid: 600000, status: 'Lunas', dueDate: '2027-03-15', pic: 'CPP', notes: 'Akad nikah di gedung pada hari Minggu' },
+          { id: 'w-5', name: 'Tes Kesehatan Pra-Nikah (MCU Lengkap)', category: 'Administrasi & KUA/Catatan Sipil', vendor: 'Laboratorium Prodia', estimate: 1850000, paid: 1850000, status: 'Lunas', dueDate: '2026-11-10', pic: 'CPW', notes: 'Cek darah lengkap, TORCH & imunisasi TT' },
+          { id: 'w-6', name: 'Pengurusan Berkas N1-N4 & Legalisir Dokumen', category: 'Administrasi & KUA/Catatan Sipil', vendor: 'Kelurahan & Disdukcapil', estimate: 450000, paid: 0, status: 'Belum Dibayar', dueDate: '2027-02-20', pic: 'CPP', notes: 'Biaya materai, pas foto background biru & transport' },
+          { id: 'w-7', name: 'Sewa Gedung Grand Ballroom Akad & Resepsi', category: 'Venue & Dekorasi', vendor: 'Graha Sasana Kriya', estimate: 16500000, paid: 8000000, status: 'DP', dueDate: '2027-04-15', pic: 'CPP', notes: 'DP 50% masuk, pelunasan maksimal H-30' },
+          { id: 'w-8', name: 'Dekorasi Pelaminan, Lorong Bunga & Gate Masuk', category: 'Venue & Dekorasi', vendor: 'Amour Pastel Decoration', estimate: 14000000, paid: 5500000, status: 'DP', dueDate: '2027-04-20', pic: 'CPW', notes: 'Tema romantic garden pastel & lampu chandelier' },
+          { id: 'w-9', name: 'Dekorasi Area Akad Nikah & Photo Gallery', category: 'Venue & Dekorasi', vendor: 'Amour Pastel Decoration', estimate: 3500000, paid: 1500000, status: 'DP', dueDate: '2027-04-20', pic: 'CPW', notes: 'Meja akad Tiffany chair & standing flower' },
+          { id: 'w-10', name: 'Katering Buffet Utama (500 Porsi)', category: 'Catering & Kue Pengantin', vendor: 'Rasa Nusantara Catering', estimate: 27500000, paid: 12000000, status: 'DP', dueDate: '2027-04-25', pic: 'CPP', notes: '6 menu utama, salad bar, buah & es krim' },
+          { id: 'w-11', name: 'Gubukan / Food Stall Spesial (5 Pondok)', category: 'Catering & Kue Pengantin', vendor: 'Rasa Nusantara Catering', estimate: 8500000, paid: 3000000, status: 'DP', dueDate: '2027-05-01', pic: 'CPW', notes: 'Kambing guling, zuppa soup, dimsum, sate & es doger' },
+          { id: 'w-12', name: 'Wedding Cake 3 Tingkat & Coffee Break Akad', category: 'Catering & Kue Pengantin', vendor: 'La Patisserie & Rasa Nusantara', estimate: 3200000, paid: 2200000, status: 'DP', dueDate: '2027-05-05', pic: 'CPW', notes: 'Kue pengantin custom pastel + 80 box panitia' },
+          { id: 'w-13', name: 'Sewa & Fitting Kebaya Akad + Busana Resepsi', category: 'Busana & Rias', vendor: 'Nirmala Couture & Beskap', estimate: 7500000, paid: 3500000, status: 'DP', dueDate: '2027-03-28', pic: 'CPW', notes: '2 pasang busana pengantin + beskap bapak' },
+          { id: 'w-14', name: 'Jasa MUA Pengantin, Retouch & Rias Orang Tua', category: 'Busana & Rias', vendor: 'Ayu Lestari Makeup Artist', estimate: 5500000, paid: 2500000, status: 'DP', dueDate: '2027-04-10', pic: 'CPW', notes: 'Termasuk softlens, melati segar & rias 2 ibu' },
+          { id: 'w-15', name: 'Kain Seragam Bridesmaid & Groomsmen (14 Orang)', category: 'Busana & Rias', vendor: 'Sentra Tekstil Silk', estimate: 2400000, paid: 0, status: 'Belum Dibayar', dueDate: '2027-01-15', pic: 'CPW', notes: 'Bahan satin silk rose & sage untuk sahabat' },
+          { id: 'w-16', name: 'Paket Foto & Video Liputan Full Day (Akad & Resepsi)', category: 'Dokumentasi Foto & Video', vendor: 'Kisah Abadi Visual', estimate: 7000000, paid: 3000000, status: 'DP', dueDate: '2027-04-18', pic: 'CPP', notes: '2 fotografer, 2 videografer, album kolase & teaser' },
+          { id: 'w-17', name: 'Sesi Foto Pre-Wedding Outdoor & 2 Cetak Kanvas', category: 'Dokumentasi Foto & Video', vendor: 'Kisah Abadi Visual', estimate: 3000000, paid: 3000000, status: 'Lunas', dueDate: '2026-10-28', pic: 'CPP', notes: 'Lokasi Bromo & Studio, cetak 60x90cm berbingkai' },
+          { id: 'w-18', name: 'Photobooth Tamu Unlimited Print (3 Jam)', category: 'Dokumentasi Foto & Video', vendor: 'Jepret Ceria Photobooth', estimate: 2200000, paid: 0, status: 'Belum Dibayar', dueDate: '2027-04-05', pic: 'CPW', notes: 'Free properti foto lucu & softcopy QR code' },
+          { id: 'w-19', name: 'Undangan Cetak Hardcover (300 Pcs) & Website RSVP', category: 'Undangan & Souvenir', vendor: 'Kertas Manis Invitation', estimate: 2600000, paid: 1300000, status: 'DP', dueDate: '2027-03-12', pic: 'CPW', notes: 'Foil emas + undangan digital interaktif' },
+          { id: 'w-20', name: 'Souvenir Tamu (350 Pcs) & Souvenir VIP (30 Pcs)', category: 'Undangan & Souvenir', vendor: 'Kriya Lokal Souvenir', estimate: 3800000, paid: 0, status: 'Belum Dibayar', dueDate: '2027-02-28', pic: 'CPW', notes: 'Pouch kulit custom inisial & reed diffuser VIP' },
+          { id: 'w-21', name: 'Buku Tamu Custom, Kotak Angpao & Perlengkapan Akad', category: 'Undangan & Souvenir', vendor: 'Crafty Wedding Store', estimate: 750000, paid: 750000, status: 'Lunas', dueDate: '2026-11-10', pic: 'CPW', notes: 'Sudah dibeli' },
+          { id: 'w-22', name: 'Jasa Master of Ceremony (MC) Akad & Resepsi', category: 'Hiburan, MC & Sound System', vendor: 'Rian & Sarah Professional MC', estimate: 2500000, paid: 1000000, status: 'DP', dueDate: '2027-04-10', pic: 'CPP', notes: 'MC bilingual & berpengalaman memandu adat' },
+          { id: 'w-23', name: 'Live Acoustic Band & Sound System (500 Watt)', category: 'Hiburan, MC & Sound System', vendor: 'Harmoni Wedding Music', estimate: 4500000, paid: 2000000, status: 'DP', dueDate: '2027-04-12', pic: 'CPP', notes: '2 vokalis, keyboard, gitar akustik & sound set' },
+          { id: 'w-24', name: 'Peralatan Genset Cadangan 40 KVA', category: 'Hiburan, MC & Sound System', vendor: 'PowerMax Genset Rent', estimate: 1500000, paid: 0, status: 'Belum Dibayar', dueDate: '2027-05-10', pic: 'CPP', notes: 'Antisipasi pemadaman listrik dari PLN' },
+          { id: 'w-25', name: 'Sewa Mobil Pengantin Mewah (Alphard / Mercedes)', category: 'Transportasi & Akomodasi', vendor: 'Royal Wedding Car Rental', estimate: 2800000, paid: 1400000, status: 'DP', dueDate: '2027-04-01', pic: 'CPP', notes: 'Termasuk sopir profesional & dekorasi pita mobil' },
+          { id: 'w-26', name: 'Kamar Hotel Suite Honeymoon & Keluarga (2 Malam)', category: 'Transportasi & Akomodasi', vendor: 'Hotel Grand Sahid Jaya', estimate: 3600000, paid: 3600000, status: 'Lunas', dueDate: '2027-02-14', pic: 'CPP', notes: '1 kamar suite pengantin + 2 kamar deluxe keluarga' },
+          { id: 'w-27', name: 'Bus / Transportasi Keluarga Besar (2 Unit)', category: 'Transportasi & Akomodasi', vendor: 'TransWisata Rent', estimate: 2400000, paid: 0, status: 'Belum Dibayar', dueDate: '2027-04-20', pic: 'CPP', notes: 'Antar jemput keluarga dari bandara / stasiun' },
+          { id: 'w-28', name: 'Cincin Nikah Platinum & Emas Kuning (Sepasang)', category: 'Cincin Nikah, Mahar & Bulan Madu', vendor: 'The Palace Jeweler', estimate: 8500000, paid: 4000000, status: 'DP', dueDate: '2027-03-01', pic: 'CPP', notes: 'Gratis grafir nama & kotak cincin beludru' },
+          { id: 'w-29', name: 'Paket Bulan Madu (Honeymoon) 4 Hari 3 Malam ke Bali', category: 'Cincin Nikah, Mahar & Bulan Madu', vendor: 'Wonderful Tour & Travel', estimate: 8500000, paid: 3000000, status: 'DP', dueDate: '2027-03-20', pic: 'CPP', notes: 'Tiket pesawat PP + resort bintang 4 private pool' }
         ],
         initialSavings: [
           { id: 'init-1', category: 'Tabungan Awal Mempelai Pria', title: 'Tabungan Pribadi Raka', amount: 35000000, date: '2026-06-01', notes: 'Rekening BCA Utama' },
@@ -1505,7 +1575,10 @@
           id: c.id || ('cat-migrated-' + idx),
           color: (c.color || '#f43f5e').toLowerCase()
         })) : def.categories,
-        items: raw.items !== undefined ? ensureArrayFromRTDB(raw.items, []) : def.items,
+        items: raw.items !== undefined ? ensureArrayFromRTDB(raw.items, []).map(item => ({
+          ...item,
+          pic: item.pic || ''
+        })) : def.items,
         initialSavings: rawInitial !== undefined ? ensureArrayFromRTDB(rawInitial, []) : [],
         monthlySavings: raw.monthlySavings !== undefined ? ensureArrayFromRTDB(raw.monthlySavings, []) : [],
         checklist: raw.checklist !== undefined ? ensureArrayFromRTDB(raw.checklist, []) : def.checklist,
@@ -2150,6 +2223,11 @@
     function populateBudgetFormCategories() {
       const sel = document.getElementById('formItemCategory');
       sel.innerHTML = appData.categories.map(c => `<option value="${escapeHTML(c.name)}">${escapeHTML(c.name)}</option>`).join('');
+      const thCatSel = document.getElementById('thFilterCategory');
+      if (thCatSel) {
+        thCatSel.innerHTML = `<option value="ALL">Semua</option>` + appData.categories.map(c => `<option value="${escapeHTML(c.name)}">${escapeHTML(c.name)}</option>`).join('');
+        thCatSel.value = selectedCategoryFilter;
+      }
     }
 
     function populateBudgetVendorRuleDropdowns() {
@@ -2233,12 +2311,16 @@
 
     window.setCategoryFilter = function(cat) {
       selectedCategoryFilter = cat;
+      const thCatSel = document.getElementById('thFilterCategory');
+      if (thCatSel) thCatSel.value = cat;
       renderCategoryFilterPills();
       renderBudgetList();
     };
 
     window.setStatusFilter = function(status) {
       selectedStatusFilter = status;
+      const thStSel = document.getElementById('thFilterStatus');
+      if (thStSel) thStSel.value = status;
       document.querySelectorAll('.status-filter-btn').forEach(btn => {
         if (btn.dataset.status === status) {
           btn.className = 'status-filter-btn px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-gradient-to-r from-rose-500 to-fuchsia-600 text-white shadow-xs';
@@ -2249,14 +2331,76 @@
       renderBudgetList();
     };
 
+    function matchAmountFilter(amount, filterVal) {
+      const val = Number(amount) || 0;
+      if (filterVal === 'ZERO') return val === 0;
+      if (filterVal === 'POS') return val > 0;
+      if (filterVal === 'GTE_5M') return val >= 5000000;
+      if (filterVal === 'GTE_10M') return val >= 10000000;
+      return true;
+    }
+
+    window.resetBudgetTableFilters = function() {
+      const ids = ['budgetSearchInput', 'thFilterItem', 'thFilterDueDate'];
+      ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      ['thFilterEstimate', 'thFilterPaid', 'thFilterRem', 'thFilterPic'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = 'ALL';
+      });
+      selectedCategoryFilter = 'ALL';
+      selectedStatusFilter = 'ALL';
+      const thCat = document.getElementById('thFilterCategory');
+      if (thCat) thCat.value = 'ALL';
+      const thSt = document.getElementById('thFilterStatus');
+      if (thSt) thSt.value = 'ALL';
+      renderCategoryFilterPills();
+      setStatusFilter('ALL');
+    };
+
+    window.updateBudgetItemPic = async function(id, picVal) {
+      const item = appData.items.find(i => i.id === id);
+      if (!item) return;
+      item.pic = picVal;
+      renderBudgetList();
+      await saveAppData();
+      const label = picVal === 'CPP' ? 'CPP (Calon Pengantin Pria)' : picVal === 'CPW' ? 'CPW (Calon Pengantin Wanita)' : 'Belum Diatur';
+      showToast(`Pihak / PIC "${item.name}" diubah menjadi ${label}.`);
+    };
+
+    function getPicSelectClass(pic) {
+      if (pic === 'CPP') return 'bg-sky-50 text-sky-800 border-sky-200 focus:border-sky-500';
+      if (pic === 'CPW') return 'bg-pink-50 text-pink-800 border-pink-200 focus:border-pink-500';
+      return 'bg-slate-50 text-slate-600 border-slate-200 focus:border-rose-400';
+    }
+
     window.renderBudgetList = function() {
       const q = (document.getElementById('budgetSearchInput')?.value || '').trim().toLowerCase();
+      const thItem = (document.getElementById('thFilterItem')?.value || '').trim().toLowerCase();
+      const thEst = document.getElementById('thFilterEstimate')?.value || 'ALL';
+      const thPaid = document.getElementById('thFilterPaid')?.value || 'ALL';
+      const thRem = document.getElementById('thFilterRem')?.value || 'ALL';
+      const thDue = (document.getElementById('thFilterDueDate')?.value || '').trim().toLowerCase();
+      const thPic = document.getElementById('thFilterPic')?.value || 'ALL';
+
       const filtered = appData.items.filter(item => {
+        const est = Number(item.estimate) || 0;
+        const paid = Number(item.paid) || 0;
+        const rem = Math.max(0, est - paid);
         const st = resolveItemStatus(item);
+        const pic = item.pic || '';
+        const dueStr = `${item.dueDate || ''} ${formatDateIndo(item.dueDate)}`.toLowerCase();
+
         const matchCat = selectedCategoryFilter === 'ALL' || item.category === selectedCategoryFilter;
         const matchSt = selectedStatusFilter === 'ALL' || st === selectedStatusFilter;
         const matchQ = !q || (item.name || '').toLowerCase().includes(q) || (item.vendor || '').toLowerCase().includes(q) || (item.notes || '').toLowerCase().includes(q);
-        return matchCat && matchSt && matchQ;
+        const matchThItem = !thItem || (item.name || '').toLowerCase().includes(thItem) || (item.vendor || '').toLowerCase().includes(thItem) || (item.notes || '').toLowerCase().includes(thItem);
+        const matchThEst = matchAmountFilter(est, thEst);
+        const matchThPaid = matchAmountFilter(paid, thPaid);
+        const matchThRem = matchAmountFilter(rem, thRem);
+        const matchThDue = !thDue || dueStr.includes(thDue);
+        const matchThPic = thPic === 'ALL' || (thPic === 'UNSET' ? !pic : pic === thPic);
+
+        return matchCat && matchSt && matchQ && matchThItem && matchThEst && matchThPaid && matchThRem && matchThDue && matchThPic;
       });
 
       const sumEst = filtered.reduce((s, i) => s + (Number(i.estimate) || 0), 0);
@@ -2274,11 +2418,12 @@
 
       const tbody = document.getElementById('budgetDesktopTableBody');
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-500 text-sm">Tidak ada item anggaran yang cocok dengan filter pencarian.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-slate-500 text-sm">Tidak ada item anggaran yang cocok dengan filter pencarian.</td></tr>`;
       } else {
         tbody.innerHTML = filtered.map(item => {
           const cat = getCategoryStyle(item.category);
           const est = Number(item.estimate) || 0; const paid = Number(item.paid) || 0; const rem = Math.max(0, est - paid); const st = resolveItemStatus(item);
+          const pic = item.pic || '';
           return `
             <tr class="hover:bg-rose-50/40 transition">
               <td class="py-3.5 px-4 max-w-[260px]">
@@ -2294,6 +2439,13 @@
               <td class="py-3.5 px-3 text-right font-bold ${rem > 0 ? 'text-amber-600' : 'text-slate-400'} whitespace-nowrap">${formatRp(rem)}</td>
               <td class="py-3.5 px-3 text-center whitespace-nowrap">${getStatusBadgeHTML(st)}</td>
               <td class="py-3.5 px-3 text-xs font-semibold text-slate-600 whitespace-nowrap">${formatDateIndo(item.dueDate)}</td>
+              <td class="py-3.5 px-3 text-center whitespace-nowrap">
+                <select onchange="updateBudgetItemPic('${item.id}', this.value)" class="px-2.5 py-1.5 rounded-lg border text-xs font-extrabold cursor-pointer focus:outline-none transition ${getPicSelectClass(pic)}" title="Pilih Pihak / PIC">
+                  <option value="" ${pic === '' ? 'selected' : ''}>- Pilih -</option>
+                  <option value="CPP" ${pic === 'CPP' ? 'selected' : ''}>CPP</option>
+                  <option value="CPW" ${pic === 'CPW' ? 'selected' : ''}>CPW</option>
+                </select>
+              </td>
               <td class="py-3.5 px-4 text-right whitespace-nowrap">
                 <div class="inline-flex items-center gap-1">
                   ${st !== 'Lunas' ? `<button type="button" onclick="openQuickPayModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-extrabold transition" title="Bayar / Lunasi">Bayar</button>` : ''}
@@ -2313,6 +2465,7 @@
         mobileList.innerHTML = filtered.map(item => {
           const cat = getCategoryStyle(item.category);
           const est = Number(item.estimate) || 0; const paid = Number(item.paid) || 0; const rem = Math.max(0, est - paid); const st = resolveItemStatus(item);
+          const pic = item.pic || '';
           return `
             <div class="glass-card p-4 space-y-3" style="border-left: 5px solid ${cat.color}">
               <div class="flex items-start justify-between gap-2">
@@ -2327,6 +2480,14 @@
                 <div><span class="text-[10px] text-slate-500 block">Estimasi</span><strong class="text-slate-900">${formatShortRp(est)}</strong></div>
                 <div><span class="text-[10px] text-slate-500 block">Terbayar</span><strong class="text-emerald-700">${formatShortRp(paid)}</strong></div>
                 <div><span class="text-[10px] text-slate-500 block">Sisa</span><strong class="${rem > 0 ? 'text-amber-600' : 'text-slate-400'}">${formatShortRp(rem)}</strong></div>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-slate-600">Pihak / PIC:</span>
+                <select onchange="updateBudgetItemPic('${item.id}', this.value)" class="px-2.5 py-1.5 rounded-lg border text-xs font-extrabold cursor-pointer focus:outline-none transition ${getPicSelectClass(pic)}">
+                  <option value="" ${pic === '' ? 'selected' : ''}>- Pilih -</option>
+                  <option value="CPP" ${pic === 'CPP' ? 'selected' : ''}>CPP (Calon Pengantin Pria)</option>
+                  <option value="CPW" ${pic === 'CPW' ? 'selected' : ''}>CPW (Calon Pengantin Wanita)</option>
+                </select>
               </div>
               ${item.notes ? `<p class="text-[11px] text-slate-500 italic">${escapeHTML(item.notes)}</p>` : ''}
               <div class="flex items-center justify-end gap-2 pt-1 border-t border-slate-100">
@@ -2358,6 +2519,7 @@
         document.getElementById('formItemPaid').value = item.paid;
         document.getElementById('formItemStatus').value = resolveItemStatus(item);
         document.getElementById('formItemDueDate').value = item.dueDate || '';
+        document.getElementById('formItemPic').value = item.pic || '';
         document.getElementById('formItemNotes').value = item.notes || '';
       } else {
         document.getElementById('itemModalTitle').textContent = 'Tambah Item Anggaran';
@@ -2369,6 +2531,7 @@
         document.getElementById('formItemPaid').value = '0';
         document.getElementById('formItemStatus').value = 'Belum Dibayar';
         document.getElementById('formItemDueDate').value = '';
+        document.getElementById('formItemPic').value = '';
         document.getElementById('formItemNotes').value = '';
       }
       openModal('itemModal');
@@ -2410,6 +2573,7 @@
         paid,
         status: st,
         dueDate: document.getElementById('formItemDueDate').value,
+        pic: document.getElementById('formItemPic').value || '',
         notes: document.getElementById('formItemNotes').value.trim()
       };
 
@@ -3159,42 +3323,39 @@
 
     // 15. EKSPOR CSV, BACKUP/IMPORT JSON, RESET DATA & KATEGORI
     window.exportToCSV = function() {
-      const budgetHeaders = ['No', 'Kategori', 'Nama Item', 'Vendor', 'Estimasi Biaya (Rp)', 'Sudah Dibayar (Rp)', 'Sisa Tagihan (Rp)', 'Status', 'Jatuh Tempo', 'Catatan'];
+      const budgetHeaders = ['No', 'Kategori', 'Nama Item', 'Vendor', 'Estimasi Biaya (Rp)', 'Sudah Dibayar (Rp)', 'Sisa Tagihan (Rp)', 'Status', 'Jatuh Tempo', 'Pihak / PIC', 'Catatan'];
       const budgetRows = appData.items.map((item, idx) => {
         const est = Number(item.estimate) || 0; const paid = Number(item.paid) || 0; const rem = Math.max(0, est - paid);
-        return [idx + 1, `"${(item.category || '').replace(/"/g, '""')}"`, `"${(item.name || '').replace(/"/g, '""')}"`, `"${(item.vendor || '').replace(/"/g, '""')}"`, est, paid, rem, `"${resolveItemStatus(item)}"`, `"${item.dueDate || ''}"`, `"${(item.notes || '').replace(/"/g, '""')}"`].join(',');
+        return [idx + 1, `"${(item.category || '').replace(/"/g, '""')}"`, `"${(item.name || '').replace(/"/g, '""')}"`, `"${(item.vendor || '').replace(/"/g, '""')}"`, est, paid, rem, `"${resolveItemStatus(item)}"`, `"${item.dueDate || ''}"`, `"${item.pic || ''}"`, `"${(item.notes || '').replace(/"/g, '""')}"`].join(',');
       });
       const { initialTotal, monthlyTotal, grandTotal } = getSavingsTotals();
       const coupleLabel = `${appData.profile.groomName}_${appData.profile.brideName}`.replace(/\s+/g, '_');
       const csv = '\uFEFF' + ['RINCIAN ANGGARAN PERNIKAHAN', budgetHeaders.join(','), ...budgetRows, '', 'RINGKASAN TABUNGAN PERNIKAHAN', `Total Dana Awal (Rp),${initialTotal}`, `Total Setoran Bulanan (Rp),${monthlyTotal}`, `Total Dana Terkumpul (Rp),${grandTotal}`].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = `Anggaran_Pernikahan_${coupleLabel}.csv`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-      showToast('File CSV berhasil diekspor!');
+      const a = document.createElement('a'); a.href = url; a.download = `Anggaran_Pernikahan_${coupleLabel}.csv`; a.click(); URL.revokeObjectURL(url);
+      showToast('File CSV berhasil diunduh!');
     };
 
     window.backupJSON = function() {
+      const coupleLabel = `${appData.profile.groomName}_${appData.profile.brideName}`.replace(/\s+/g, '_');
       const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = `Backup_Wedding_Planner_${new Date().toISOString().split('T')[0]}.json`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-      showToast('Backup JSON berhasil diunduh!');
+      const a = document.createElement('a'); a.href = url; a.download = `Backup_Wedding_${coupleLabel}.json`; a.click(); URL.revokeObjectURL(url);
+      showToast('Backup JSON berhasil disimpan!');
     };
 
     window.importJSON = function(event) {
-      const file = event.target.files[0];
-      if (!file) return;
+      const file = event.target.files?.[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = async function(e) {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (!parsed || !parsed.profile || !Array.isArray(parsed.items)) throw new Error('Format JSON tidak valid');
-          appData = normalizeAppData(parsed, currentUser?.displayName);
-          refreshAll(); await saveAppData(); launchConfetti(); showToast('Backup JSON berhasil dipulihkan & disimpan ke Cloud!');
-        } catch (err) {
-          showToast('File JSON tidak valid. Periksa kembali file Anda.');
-        }
+          if (Array.isArray(parsed.items)) {
+            appData = normalizeAppData(parsed);
+            refreshAll(); await saveAppData(); showToast('Data JSON berhasil dipulihkan & disinkronkan ke Cloud!');
+          } else showToast('Format file JSON tidak valid.');
+        } catch (err) { showToast('Gagal membaca file JSON.'); }
         event.target.value = '';
       };
       reader.readAsText(file);
@@ -3202,260 +3363,220 @@
 
     window.confirmResetData = function() {
       openConfirmModal(
-        'Reset Data Keuangan Menjadi Nol?',
-        'PERINGATAN: Semua nilai estimasi, biaya terbayar, dan tabungan Anda akan di-reset menjadi 0. Nama item dan kategori akan tetap dipertahankan.',
+        'Reset Data Nominal ke Rp 0?',
+        'PERINGATAN: Anda akan mengatur ulang seluruh angka nominal (Estimasi, Terbayar, Dana Awal, dan Setoran Bulanan) menjadi Rp 0. Data nama item, kategori, checklist, dan list vendor TIDAK akan dihapus. Apakah Anda yakin ingin melanjutkan?',
         async () => {
           appData.items.forEach(item => {
             item.estimate = 0;
             item.paid = 0;
             item.status = 'Belum Dibayar';
           });
-          appData.initialSavings.forEach(item => { item.amount = 0; });
-          appData.monthlySavings.forEach(item => { item.amount = 0; });
+          appData.initialSavings.forEach(s => s.amount = 0);
+          appData.monthlySavings.forEach(s => s.amount = 0);
 
+          selectedCategoryFilter = 'ALL';
+          selectedStatusFilter = 'ALL';
           refreshAll();
           await saveAppData();
-          showToast('Semua nilai uang telah di-reset menjadi 0!');
+          showToast('Seluruh nominal anggaran & tabungan berhasil di-reset ke Rp 0.');
         }
       );
     };
 
-    // FUNGSI PENGELOLAAN KATEGORI
+    // MANAJEMEN KATEGORI
     window.openCategoryManager = function() {
-      appData.categories.forEach((c, idx) => {
-         if (!c.id) c.id = 'cat-migrated-' + Date.now() + '-' + idx;
-         if (c.color) c.color = c.color.toLowerCase();
-      });
-
-      renderCategoryManagerList();
-      
-      document.getElementById('catFormId').value = '';
-      document.getElementById('catFormName').value = '';
-      document.getElementById('catFormColor').value = '#f43f5e';
-      document.getElementById('catSubmitBtn').textContent = 'Simpan Kategori Baru';
+      renderCategoryList();
+      resetCategoryForm();
       openModal('categoryManagerModal');
     };
 
-    window.renderCategoryManagerList = function() {
+    window.renderCategoryList = function() {
       const container = document.getElementById('categoryListContainer');
-      if (appData.categories.length === 0) {
-        container.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">Belum ada kategori. Silakan tambahkan.</p>';
-        return;
-      }
-      container.innerHTML = appData.categories.map(c => `
-        <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-100 shadow-xs">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background-color: ${c.bgSoft}">
-              <div class="w-4 h-4 rounded-full" style="background-color: ${c.color}"></div>
-            </div>
-            <span class="text-sm font-bold text-slate-800">${escapeHTML(c.name)}</span>
+      container.innerHTML = appData.categories.map(cat => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200 shadow-xs">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-6 h-6 rounded-full shrink-0 shadow-sm border border-black/10" style="background-color: ${cat.color}"></span>
+            <span class="font-bold text-slate-800 text-xs sm:text-sm truncate">${escapeHTML(cat.name)}</span>
           </div>
-          <div class="flex items-center gap-1">
-            <button type="button" onclick="editCategoryInit('${c.id}')" class="p-1.5 text-slate-400 hover:text-indigo-600 transition" title="Edit Kategori"><i data-lucide="pencil" class="w-4 h-4"></i></button>
-            <button type="button" onclick="deleteCategory('${c.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 transition" title="Hapus Kategori"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          <div class="flex items-center gap-1.5 shrink-0 ml-2">
+            <button type="button" onclick="editCategory('${cat.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 transition" title="Edit Kategori"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+            <button type="button" onclick="deleteCategory('${cat.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition" title="Hapus Kategori"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
           </div>
         </div>
       `).join('');
       lucide.createIcons();
     };
 
-    window.editCategoryInit = function(id) {
+    window.editCategory = function(id) {
       const cat = appData.categories.find(c => c.id === id);
       if (!cat) return;
-      
       document.getElementById('catFormId').value = cat.id;
       document.getElementById('catFormName').value = cat.name;
-
-      let safeColor = cat.color || '#f43f5e';
-      document.getElementById('catFormColor').value = safeColor.toLowerCase();
-
-      document.getElementById('catSubmitBtn').textContent = 'Update Kategori';
+      document.getElementById('catFormColor').value = cat.color;
+      document.getElementById('catSubmitBtn').textContent = 'Update';
       document.getElementById('catFormName').focus();
+    };
+
+    window.resetCategoryForm = function() {
+      document.getElementById('catFormId').value = '';
+      document.getElementById('catFormName').value = '';
+      document.getElementById('catFormColor').value = '#f43f5e';
+      document.getElementById('catSubmitBtn').textContent = 'Simpan';
     };
 
     window.saveCategory = async function(e) {
       e.preventDefault();
       const id = document.getElementById('catFormId').value;
       const name = document.getElementById('catFormName').value.trim();
-      const color = document.getElementById('catFormColor').value.toLowerCase();
+      const color = document.getElementById('catFormColor').value;
 
-      const isDuplicate = appData.categories.some(c => c.name.toLowerCase() === name.toLowerCase() && c.id !== id);
-      if (isDuplicate) {
-        showToast('Gagal: Nama kategori sudah digunakan!');
-        return;
+      if (!name) return;
+
+      let r = 0, g = 0, b = 0;
+      if (color.length === 7) {
+        r = parseInt(color.slice(1,3), 16);
+        g = parseInt(color.slice(3,5), 16);
+        b = parseInt(color.slice(5,7), 16);
       }
-
-      let r = parseInt(color.slice(1, 3), 16);
-      let g = parseInt(color.slice(3, 5), 16);
-      let b = parseInt(color.slice(5, 7), 16);
-      const bgSoft = `rgba(${r}, ${g}, ${b}, 0.15)`;
+      const bgSoft = `rgba(${r},${g},${b},0.15)`;
       const textDark = color;
-
-      const payload = { id: id || 'cat-' + Date.now(), name, color, bgSoft, textDark };
 
       if (id) {
         const idx = appData.categories.findIndex(c => c.id === id);
         if (idx !== -1) {
           const oldName = appData.categories[idx].name;
+          appData.categories[idx] = { id, name, color, bgSoft, textDark };
           if (oldName !== name) {
-            appData.items.forEach(item => { if (item.category === oldName) item.category = name; });
-            appData.initialSavings.forEach(item => { if (item.category === oldName) item.category = name; });
+            appData.items.forEach(item => {
+              if (item.category === oldName) item.category = name;
+            });
             if (selectedCategoryFilter === oldName) selectedCategoryFilter = name;
           }
-          appData.categories[idx] = payload;
+          showToast('Kategori berhasil diperbarui!');
         }
-        showToast('Kategori berhasil diperbarui! ✨');
       } else {
-        appData.categories.push(payload);
-        showToast('Kategori baru ditambahkan! ✨');
+        appData.categories.push({ id: 'cat-' + Date.now(), name, color, bgSoft, textDark });
+        showToast('Kategori baru ditambahkan!');
       }
-
-      document.getElementById('catFormId').value = '';
-      document.getElementById('catFormName').value = '';
-      document.getElementById('catFormColor').value = '#f43f5e';
-      document.getElementById('catSubmitBtn').textContent = 'Simpan Kategori Baru';
-      
-      renderCategoryManagerList();
+      resetCategoryForm();
+      renderCategoryList();
       refreshAll();
       await saveAppData();
     };
 
     window.deleteCategory = function(id) {
-      const cat = appData.categories.find(c => c.id === id);
-      if (!cat) return;
-      
-      const isUsed = appData.items.some(i => i.category === cat.name);
-      if (isUsed) {
-        alert(`Gagal Menghapus: Kategori "${cat.name}" sedang digunakan oleh item anggaran Anda. Ubah kategori item tersebut terlebih dahulu.`);
+      if (appData.categories.length <= 1) {
+        showToast('Tidak dapat menghapus semua kategori!');
         return;
       }
-      
-      openConfirmModal(
-        'Hapus Kategori?',
-        `Apakah Anda yakin ingin menghapus kategori "${cat.name}"?`,
-        async () => {
-          appData.categories = appData.categories.filter(c => c.id !== id);
-          if (selectedCategoryFilter === cat.name) selectedCategoryFilter = 'ALL';
-          renderCategoryManagerList();
-          refreshAll();
-          await saveAppData();
-          showToast('Kategori dihapus.');
-        }
-      );
+      const cat = appData.categories.find(c => c.id === id);
+      if (!cat) return;
+      const count = appData.items.filter(i => i.category === cat.name).length;
+      const msg = count > 0
+        ? `Kategori "${cat.name}" memiliki ${count} item. Hapus kategori ini? Item di dalamnya tidak akan terhapus namun perlu diatur ulang.`
+        : `Yakin ingin menghapus kategori "${cat.name}"?`;
+      openConfirmModal('Hapus Kategori?', msg, async () => {
+        appData.categories = appData.categories.filter(c => c.id !== id);
+        if (selectedCategoryFilter === cat.name) selectedCategoryFilter = 'ALL';
+        renderCategoryList();
+        refreshAll();
+        await saveAppData();
+        showToast('Kategori dihapus.');
+      });
     };
 
-    // 16. NAVIGASI TAB, MODAL & TOAST
+    // 16. TAB SWITCHING & MODALS
     window.switchTab = function(tabName) {
       activeTab = tabName;
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
       document.getElementById(`tab-${tabName}`)?.classList.remove('hidden');
+
       document.querySelectorAll('.desktop-tab-btn').forEach(btn => {
-        if (btn.dataset.tab === tabName) {
-          btn.className = 'desktop-tab-btn px-4 py-2.5 rounded-xl text-sm font-extrabold flex items-center gap-2 transition bg-gradient-to-r from-rose-500 via-fuchsia-600 to-amber-500 text-white shadow-md shadow-rose-500/20';
-        } else {
-          btn.className = 'desktop-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition text-slate-600 hover:bg-rose-50/80 hover:text-rose-600';
-        }
+        if (btn.dataset.tab === tabName) btn.className = 'desktop-tab-btn px-4 py-2.5 rounded-xl text-sm font-extrabold flex items-center gap-2 transition bg-gradient-to-r from-rose-500 to-fuchsia-600 text-white shadow-md';
+        else btn.className = 'desktop-tab-btn px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition text-slate-600 hover:bg-rose-50 hover:text-rose-600';
       });
       document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-        if (btn.dataset.tab === tabName) {
-          btn.className = 'mobile-nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-extrabold transition bg-gradient-to-r from-rose-500 to-fuchsia-600 text-white shadow-sm';
-        } else {
-          btn.className = 'mobile-nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-bold transition text-slate-500 hover:text-rose-600';
-        }
+        if (btn.dataset.tab === tabName) btn.className = 'mobile-nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-extrabold transition bg-gradient-to-br from-rose-500 to-fuchsia-600 text-white shadow-sm';
+        else btn.className = 'mobile-nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-bold transition text-slate-500 hover:text-rose-500';
       });
-      const totEst = appData.items.reduce((s, i) => s + (Number(i.estimate) || 0), 0);
-      if (tabName === 'overview') renderCharts(totEst);
-      else if (tabName === 'savings') renderSavingsAccumulationChart(totEst);
-      else if (tabName === 'vendors') renderVendorDirectory();
+
+      if (tabName === 'overview') renderOverviewTab();
+      if (tabName === 'budget') { renderCategoryFilterPills(); setStatusFilter(selectedStatusFilter); }
+      if (tabName === 'savings') renderSavingsTab();
+      if (tabName === 'checklist') renderChecklist();
+      if (tabName === 'vendors') renderVendorDirectory();
       lucide.createIcons();
     };
 
-    window.openModal = function(id) {
-      const el = document.getElementById(id);
-      if (el) { el.classList.remove('hidden'); lucide.createIcons(); }
-    };
+    function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); document.body.style.overflow = 'hidden'; lucide.createIcons(); }
+    window.closeModal = function(id) { document.getElementById(id)?.classList.add('hidden'); document.body.style.overflow = ''; };
+    window.handleBackdropClose = function(event, id) { if (event.target.id === id) closeModal(id); };
 
-    window.closeModal = function(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('hidden');
-    };
-
-    window.handleBackdropClose = function(e, id) {
-      if (id === 'itemModal') return;
-      if (e.target && e.target.id === id) closeModal(id);
-    };
-
-    function openConfirmModal(title, msg, onConfirm) {
+    function openConfirmModal(title, message, onConfirm) {
       document.getElementById('confirmTitle').textContent = title;
-      document.getElementById('confirmMessage').textContent = msg;
-      const btn = document.getElementById('confirmExecuteBtn');
-      btn.onclick = () => { closeModal('confirmModal'); onConfirm(); };
+      document.getElementById('confirmMessage').textContent = message;
+      document.getElementById('confirmExecuteBtn').onclick = () => { closeModal('confirmModal'); onConfirm(); };
       openModal('confirmModal');
     }
 
-    function showToast(message) {
+    let toastTimer = null;
+    function showToast(msg) {
       const box = document.getElementById('toastBox');
-      document.getElementById('toastText').textContent = message;
+      document.getElementById('toastText').textContent = msg;
       box.classList.remove('hidden'); box.classList.add('flex');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => { box.classList.add('hidden'); box.classList.remove('flex'); }, 3200);
       lucide.createIcons();
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        box.classList.add('hidden'); box.classList.remove('flex');
-      }, 3400);
     }
 
     function refreshAll() {
-      populateBudgetFormCategories();
-      populateBudgetVendorRuleDropdowns();
       renderHeroAndCountdown();
       renderKPICards();
-      renderOverviewTab();
+      populateBudgetFormCategories();
+      populateBudgetVendorRuleDropdowns();
       renderCategoryFilterPills();
-      setStatusFilter(selectedStatusFilter);
-      renderSavingsTab();
-      renderChecklist();
-      renderVendorDirectory();
+      if (activeTab === 'overview') renderOverviewTab();
+      if (activeTab === 'budget') renderBudgetList();
+      if (activeTab === 'savings') renderSavingsTab();
+      if (activeTab === 'checklist') renderChecklist();
+      if (activeTab === 'vendors') renderVendorDirectory();
       lucide.createIcons();
     }
 
-    // 17. INISIALISASI SESI AUTHENTIKASI
-    function bootstrapAuthSession() {
-      const loadingScreen = document.getElementById('authLoadingScreen');
-      const authGate = document.getElementById('authGateScreen');
-      const mainApp = document.getElementById('mainDashboardApp');
-
+    // 17. INISIALISASI APLIKASI
+    function bootstrapApp() {
       updateAuthFirebaseStatusUI();
-      if (!auth || !firebaseReady) {
-        loadingScreen.classList.add('hidden'); authGate.classList.remove('hidden'); lucide.createIcons(); return;
+      populateBudgetFormCategories();
+      populateVendorCategorySelect();
+      lucide.createIcons();
+
+      if (!firebaseReady || !auth) {
+        document.getElementById('authLoadingScreen').classList.add('hidden');
+        document.getElementById('authGateScreen').classList.remove('hidden');
+        showAuthAlert('error', 'Layanan Firebase belum terinisialisasi dengan benar.');
+        return;
       }
 
       onAuthStateChanged(auth, (user) => {
+        const loadingScreen = document.getElementById('authLoadingScreen');
+        const gateScreen = document.getElementById('authGateScreen');
+        const mainApp = document.getElementById('mainDashboardApp');
         loadingScreen.classList.add('hidden');
+
         if (user) {
           currentUser = user;
           document.getElementById('headerUserEmail').textContent = user.email || user.displayName || 'Akun Terdaftar';
-          authGate.classList.add('hidden');
-          mainApp.classList.remove('hidden');
-          switchTab(activeTab || 'overview');
-          attachUserRealtimeListener(user);
+          gateScreen.classList.add('hidden'); mainApp.classList.remove('hidden');
+          switchTab(activeTab || 'overview'); attachUserRealtimeListener(user);
         } else {
           currentUser = null;
           if (unsubscribeCloudListener) { unsubscribeCloudListener(); unsubscribeCloudListener = null; }
-          mainApp.classList.add('hidden'); authGate.classList.remove('hidden'); lucide.createIcons();
+          mainApp.classList.add('hidden'); gateScreen.classList.remove('hidden');
+          updateAuthFirebaseStatusUI(); lucide.createIcons();
         }
       });
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootstrapAuthSession);
-    else bootstrapAuthSession();
-
-    window.addEventListener('resize', () => {
-      if (currentUser) {
-        const totEst = appData.items.reduce((s, i) => s + (Number(i.estimate) || 0), 0);
-        if (activeTab === 'overview') renderCharts(totEst);
-        else if (activeTab === 'savings') renderSavingsAccumulationChart(totEst);
-      }
-    });
+    document.addEventListener('DOMContentLoaded', bootstrapApp);
   </script>
 </body>
 </html>
